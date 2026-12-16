@@ -32,13 +32,9 @@ export const organizationOf = (config: HeavenConfig): string | undefined => conf
 
 export function apiKeyOf(config: HeavenConfig): string {
   const key = config.apiKey || env('HEAVEN_API_KEY');
+  if (key?.startsWith('hprj_')) throw new Error('Use heavenRuntime() with a Heaven project key.');
   if (!key) {
-    throw new Error(
-      'Missing Heaven API key.\n\n' +
-      'Create one at https://heaven.dev/dashboard/settings/keys or with `heaven api-key create`.\n' +
-      'Then pass it: heaven({ apiKey: "..." })\n' +
-      'Or set HEAVEN_API_KEY in your environment.',
-    );
+    throw new Error('Missing legacy Heaven API key. For project sandboxes, use heavenRuntime() with HEAVEN_API_KEY.');
   }
   return key;
 }

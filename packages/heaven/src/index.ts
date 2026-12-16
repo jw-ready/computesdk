@@ -1,6 +1,6 @@
 /**
- * Heaven provider: persistent Linux VMs ("Computers") with root access,
- * created through Heaven's /v1 HTTPS API (https://heaven.dev/docs/http-api).
+ * Use heavenRuntime() with a project key for Heaven sandboxes.
+ * The original heaven() factory only operates on legacy Computers.
  */
 import { randomBytes } from 'node:crypto';
 import { defineProvider } from '@computesdk/provider';
@@ -264,3 +264,7 @@ export type { HeavenComputer } from './client';
 export { heavenMetadata, type HeavenConfig } from './metadata';
 export type { HeavenSnapshot, HeavenSnapshotOptions } from './snapshots';
 export type { HeavenTemplate, HeavenTemplateOptions } from './templates';
+
+// Project sandboxes have separate credentials, resource routes and lifecycle rules.
+export { heavenRuntime, type HeavenRuntimeInstance } from './runtime';
+export { heavenRuntimeMetadata, type HeavenRuntimeConfig } from './metadata';
