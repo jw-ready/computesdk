@@ -1,7 +1,7 @@
 {
   "name": "@computesdk/heaven",
   "version": "1.0.12",
-  "description": "Heaven provider for ComputeSDK - persistent Linux VMs with root access, native command streaming, file transfer, HTTPS ports, snapshots and pause with memory kept",
+  "description": "Fast, reliable, and cheap sandboxes for coding agents.",
   "author": "Heaven <support@heaven.dev>",
   "license": "MIT",
   "engines": {
@@ -30,7 +30,7 @@
     "clean": "rimraf dist",
     "dev": "tsup --watch",
     "test": "vitest run",
-    "test:unit": "vitest run src/__tests__/unit.test.ts",
+    "test:unit": "vitest run src/__tests__/unit.test.ts src/__tests__/runtime.test.ts src/__tests__/metadata.test.ts",
     "test:integration": "vitest run src/__tests__/index.test.ts",
     "test:watch": "vitest watch",
     "test:coverage": "vitest run --coverage",
@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@computesdk/provider": "workspace:*",
+    "@heavendotdev/sdk": "^0.7.0",
     "computesdk": "workspace:*"
   },
   "devDependencies": {

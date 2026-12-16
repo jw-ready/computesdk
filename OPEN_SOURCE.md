@@ -49,7 +49,7 @@ Install provider packages and pass instances into `compute.setConfig`:
 | **getrollouts.dev** | `GETROLLOUTS_API_KEY` | E2B-compatible Firecracker sandboxes in Switzerland with files, preview URLs and pause/resume, over one shared HTTP/2 connection |
 | **GravixLayer** | `GRAVIXLAYER_API_KEY` | Cloud runtimes with filesystem, port publishing, and snapshots |
 | **Groundbox** | `GROUNDBOX_API_KEY` | Firecracker VM sandboxes with command streaming, files, preview URLs, pause and resume, snapshots, templates and volumes |
-| **Heaven** | `HEAVEN_API_KEY`, `HEAVEN_POOL` | Persistent Linux VMs with root access, command streaming, file transfer, HTTPS ports, snapshots and pause with memory kept |
+| **Heaven** | `HEAVEN_API_KEY` | Linux sandboxes for coding agents with reconnectable jobs, file transfer and memory suspension |
 | **HopX** | `HOPX_API_KEY` | Fast ephemeral sandboxes |
 | **inis.run** | `INIS_API_KEY` | Firecracker microVMs in the EU with command streaming, files, port URLs, pause with memory kept, checkpoints, templates and volumes |
 | **InstaBox** | `INSTABOX_API_KEY` | Firecracker Linux machines with pause/resume, disk snapshots, and public or private port URLs |
@@ -365,7 +365,7 @@ See individual provider READMEs for details:
 - **[@computesdk/getrollouts](./packages/getrollouts)** - E2B-compatible Firecracker sandboxes in Switzerland with files, preview URLs and pause/resume
 - **[@computesdk/givemeanode](./packages/givemeanode)** - Very fast microVM sandboxes, from any container image
 - **[@computesdk/groundbox](./packages/groundbox)** - Firecracker VM sandboxes with command streaming, files, preview URLs, pause and resume, snapshots, templates and volumes
-- **[@computesdk/heaven](./packages/heaven)** - Persistent Linux VMs with root access, command streaming, file transfer, HTTPS ports and pause with memory kept
+- **[@computesdk/heaven](./packages/heaven)** - Fast, reliable, and cheap sandboxes for coding agents.
 - **[@computesdk/hopx](./packages/hopx)** - Fast ephemeral sandboxes
 - **[@computesdk/inis](./packages/inis)** - Isolated Linux VMs in the EU, with a median start under a second
 - **[@computesdk/instabox](./packages/instabox)** - Firecracker Linux machines with pause/resume, disk snapshots, and public or private port URLs

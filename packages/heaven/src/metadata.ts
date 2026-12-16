@@ -66,3 +66,38 @@ export function heavenMetadata(config: HeavenConfig = {}): {
     sandbox: { lifetime: { ...heavenLifetime, extendable: false }, pause: heavenPauseCapabilities },
   };
 }
+
+/** Project sandboxes use project keys and immutable sizes. */
+export interface HeavenRuntimeConfig {
+  /** Defaults to HEAVEN_API_KEY. */
+  apiKey?: string;
+  /** Hostname only. Defaults to HEAVEN_DOMAIN or heaven.dev. */
+  domain?: string;
+  /** How long to wait for a create ticket, in milliseconds. */
+  createTimeoutMs?: number;
+}
+
+export const runtimeSizes: InstanceSizeResolver<HeavenRuntimeConfig> = (_config, profile, options) => {
+  if (options?.size !== undefined) {
+    throw new InstanceSizeError('conflict', 'Cannot combine sizeClass with a Heaven size.');
+  }
+  if (options?.snapshotId !== undefined) {
+    return { status: 'unsupported', reason: 'A Heaven snapshot retains its original size.' };
+  }
+  const sizes: Partial<Record<string, string>> = { lg: 'small', xl: 'medium', '2xl': 'large' };
+  const size = sizes[profile.sizeClass];
+  return size
+    ? { status: 'supported', nativeOptions: { size } }
+    : { status: 'unsupported', reason: `No matching Heaven size for ${profile.sizeClass}.` };
+};
+
+export const runtimeLifetime = { defaultMs: 3_600_000 };
+
+export function heavenRuntimeMetadata(config: HeavenRuntimeConfig = {}) {
+  return {
+    name: 'heaven',
+    sizes: createInstanceSizeManager(config, runtimeSizes),
+    regions: createRegionManager(config),
+    sandbox: { lifetime: { ...runtimeLifetime, extendable: false }, pause: heavenPauseCapabilities },
+  };
+}
